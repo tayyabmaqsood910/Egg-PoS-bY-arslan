@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #D9822B;
+  --color-secondary: #3E5C50;
+  --color-background: #FAF6F0;
+  --color-surface: #FFFFFF;
+  --color-border: #E8DFD3;
+  --color-text: #2B2420;
+  --color-danger: #B3462C;
+  --color-success: #5C8A5C;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Urdu Typography & RTL Enhancements */
+body.lang-urdu,
+[dir="rtl"] {
+  font-family: 'Noto Sans Arabic', 'Noto Nastaliq Urdu', 'Poppins', system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+body.lang-urdu h1,
+body.lang-urdu h2,
+body.lang-urdu h3 {
+  line-height: 1.5;
+}
+
+.font-urdu-nastaliq {
+  font-family: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', serif;
+  line-height: 1.8;
+}
+
+.font-urdu-clean {
+  font-family: 'Noto Sans Arabic', system-ui, sans-serif;
+}
+
+/* Custom scrollbars matching the eggshell / amber theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF6F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D9C8B5;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D9822B;
+}
+
+/* Card glassmorphism & soft styling */
+.egg-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E8DFD3;
+  border-radius: 0.875rem;
+  box-shadow: 0 2px 10px rgba(43, 36, 32, 0.04);
+}
+
+.egg-card-interactive {
+  background-color: #FFFFFF;
+  border: 1px solid #E8DFD3;
+  border-radius: 0.875rem;
+  box-shadow: 0 2px 10px rgba(43, 36, 32, 0.04);
+  transition: all 0.2s ease-in-out;
+}
+
+.egg-card-interactive:hover {
+  border-color: #D9822B;
+  box-shadow: 0 4px 16px rgba(217, 130, 43, 0.12);
+  transform: translateY(-1px);
+}
+
+/* Print Stylesheet for Invoices and Receipts */
+@media print {
+  body {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  /* Hide navigation, action bars, buttons during print */
+  .no-print,
+  nav,
+  aside,
+  header,
+  footer,
+  .print-hide {
+    display: none !important;
+  }
+
+  /* Thermal roll and A5 print styling */
+  .print-only-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: 80mm !important;
+    margin: 0 auto !important;
+    padding: 2mm !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .print-a5-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: 148mm !important;
+    margin: 0 auto !important;
+    padding: 6mm !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .print-page-break {
+    page-break-after: always;
+  }
+}
